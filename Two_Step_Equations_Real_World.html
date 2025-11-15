@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Step Equations: Real-World Scenarios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            background-color: #e8f5e9;
+            padding: 20px;
+        }
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 28px;
+            border-top: 10px solid #1b5e20;
+        }
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 32px;
+            font-weight: 400;
+        }
+        .header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        .section {
+            padding: 28px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .section-title {
+            color: #2e7d32;
+            font-size: 20px;
+            font-weight: 500;
+            margin: 0 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2e7d32;
+        }
+        .question {
+            margin-bottom: 36px;
+            padding: 20px;
+            background-color: #f1f8f4;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+        .question-text {
+            font-size: 15px;
+            margin-bottom: 14px;
+            color: #202124;
+            line-height: 1.6;
+        }
+        .required {
+            color: #c62828;
+            margin-left: 4px;
+        }
+        .points {
+            color: #5f6368;
+            font-size: 12px;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+        .option {
+            display: block;
+            padding: 12px 14px;
+            margin: 6px 0;
+            border: 1px solid #c8e6c9;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            background-color: white;
+        }
+        .option:hover {
+            background-color: #e8f5e9;
+            border-color: #4caf50;
+            transform: translateX(4px);
+        }
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        .short-answer {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #c8e6c9;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+            margin-top: 10px;
+            transition: border-color 0.2s;
+            background-color: white;
+        }
+        .short-answer:focus {
+            outline: none;
+            border-color: #4caf50;
+            background-color: #f1f8f4;
+        }
+        .instruction {
+            font-size: 12px;
+            color: #5f6368;
+            font-style: italic;
+            margin-top: 6px;
+        }
+        .hint {
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 12px 14px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #e65100;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+        .hint strong {
+            font-weight: 600;
+        }
+        .context-box {
+            background-color: #e3f2fd;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border-radius: 6px;
+            border-left: 4px solid #2196f3;
+            font-size: 13px;
+            color: #0d47a1;
+        }
+        .submit-container {
+            padding: 28px;
+            text-align: center;
+            background-color: #f1f8f4;
+        }
+        .submit-btn {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .submit-btn:hover {
+            background-color: #1b5e20;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+        }
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+        .clear-btn {
+            background-color: white;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 12px 32px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 12px;
+            transition: all 0.2s;
+        }
+        .clear-btn:hover {
+            background-color: #e8f5e9;
+        }
+        .results {
+            display: none;
+            padding: 28px;
+            background-color: #c8e6c9;
+            border-left: 6px solid #2e7d32;
+            margin: 28px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .results h2 {
+            color: #1b5e20;
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+        .results-detail {
+            font-size: 14px;
+            color: #2e7d32;
+            line-height: 1.8;
+        }
+        .footer {
+            padding: 20px 28px;
+            text-align: center;
+            background-color: #f1f8f4;
+            color: #5f6368;
+            font-size: 12px;
+            border-top: 1px solid #c8e6c9;
+        }
+        .print-btn {
+            background-color: white;
+            color: #666;
+            border: 1px solid #c8e6c9;
+            padding: 10px 20px;
+            font-size: 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: all 0.2s;
+        }
+        .print-btn:hover {
+            background-color: #f1f8f4;
+        }
+        @media print {
+            .submit-container, .footer, .print-btn {
+                display: none;
+            }
+            body {
+                background-color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="header">
+            <h1>Two-Step Equations: Real-World Scenarios</h1>
+            <p>Total Points: 100 | Grades 7-8 | Show all work</p>
+        </div>
+
+        <form id="quizForm">
+            <!-- PART A: Shopping & Money -->
+            <div class="section">
+                <h2 class="section-title">PART A — Shopping & Money Scenarios</h2>
+                <p style="color: #5f6368; font-size: 13px; margin-bottom: 20px;">25 points total</p>
+
+                <div class="question">
+                    <div class="context-box">
+                        📱 <strong>Scenario:</strong> You're buying a phone case and screen protector.
+                    </div>
+                    <div class="question-text">
+                        <strong>1.</strong> A phone case costs $15, and you also buy some screen protectors for $3 each. If you spent $27 total, how many screen protectors did you buy?
+                        <span class="required">*</span>
+                        <span class="points">(5 pts)</span>
+                    </div>
+                    <label class="option">
+                        <input type="radio" name="q1" value="A" required> A. 2 screen protectors
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="B"> B. 4 screen protectors
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="C"> C. 6 screen protectors
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="D"> D. 8 screen protectors
+                    </label>
+                    <div class="hint"><strong>💡 Hint:</strong> Let x = number of screen protectors. Equation: 15 + 3x = 27. First subtract 15 from both sides, then divide by 3.</div>
+                </div>
+
+                <div class="question">
+                    <div class="context-box">
+                        🎮 <strong>Scenario:</strong> You're saving money from your allowance.
+                    </div>
+                    <div class="question-text">
+                        <strong>2.</strong> You already have $45 saved. You earn $12 per week doing chores. How many weeks until you have $117 saved?
+                        <span class="required">*</span>
+                        <span class="points">(10 pts)</span>
+                    </div>
+                    <input type="number" class="short-answer" name="q2" placeholder="Type the number of weeks" required>
+                    <div class="instruction">Show your work on paper</div>
+                    <div class="hint"><strong>💡 Hint:</strong> Set up equation: 45 + 12w = 117. Subtract 45 from both sides (to get 12w alone), then divide by 12 to solve for w (weeks).</div>
+                </div>
+
+                <div class="question">
+                    <div class="context-box">
+                        🍕 <strong>Scenario:</strong> Pizza party planning!
+                    </div>
+                    <div class="question-text">
+                        <strong>3.</strong> A pizza delivery has a $5 delivery fee, plus $8 per pizza. If your total bill was $53, how many pizzas did you order?
+                        <span class="required">*</span>
+                        <span class="points">(10 pts)</span>
+                    </div>
+                    <input type="number" class="short-answer" name="q3" placeholder="Type the number of pizzas" required>
+                    <div class="instruction">Show your work on paper</div>
+                    <div class="hint"><strong>💡 Hint:</strong> Equation: 5 + 8p = 53. The 5 is added first (delivery fee), so subtract 5 from both sides. Then divide by 8.</div>
+                </div>
+            </div>
+
+            <!-- PART B: Sports & Fitness -->
+            <div class="section">
+                <h2 class="section-title">PART B — Sports & Fitness Scenarios</h2>
+                <p style="color: #5f6368; font-size: 13px; margin-bottom: 20px;">25 points total</p>
+
+                <div class="question">
+                    <div class="context-box">
+                        🏃 <strong>Scenario:</strong> Training for a race.
+                    </div>
+                    <div class="question-text">
+                        <strong>4.</strong> You run 3 miles to warm up, then run several laps around a track. Each lap is 0.25 miles. If you ran 5.5 miles total, how many laps did you complete?
+                        <span class="required">*</span>
+                        <span class="points">(10 pts)</span>
+                    </div>
+                    <input type="number" class="short-answer" name="q4" placeholder="Type the number of laps" required>
+                    <div class="instruction">Show your work on paper</div>
+                    <div class="hint"><strong>💡 Hint:</strong> Equation: 3 + 0.25L = 5.5. Subtract 3 first to find how many miles were from laps, then divide by 0.25.</div>
+                </div>
+
+                <div class="question">
+                    <div class="context-box">
+                        🏀 <strong>Scenario:</strong> Basketball game scoring.
+                    </div>
+                    <div class="question-text">
+                        <strong>5.</strong> In a basketball game, you scored some 2-point shots and three 3-point shots. If you scored 21 points total from these shots, how many 2-point shots did you make?
+                        <span class="required">*</span>
+                        <span class="points">(5 pts)</span>
+                    </div>
+                    <label class="option">
+                        <input type="radio" name="q5" value="A" required> A. 4 two-point shots
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="B"> B. 6 two-point shots
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="C"> C. 8 two-point shots
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="D"> D. 10 two-point shots
+                    </label>
+                    <div class="hint"><strong>💡 Hint:</strong> Three 3-point shots = 9 points. Let x = 2-point shots. Equation: 2x + 9 = 21. Subtract 9, then divide by 2.</div>
+                </div>
+
+                <div class="question">
+                    <div class="context-box">
+                        🚴 <strong>Scenario:</strong> Bike riding adventure.
+                    </div>
+                    <div class="question-text">
+                        <strong>6.</strong> You bike at 12 miles per hour for several hours, then take a 2-hour break, for a total trip time of 6 hours. How many hours did you actually bike?
+                        <span class="required">*</span>
+                        <span class="points">(10 pts)</span>
+                    </div>
+                    <input type="number" class="short-answer" name="q6" placeholder="Type the number of biking hours" required>
+                    <div class="instruction">Show your work on paper</div>
+                    <div class="hint"><strong>💡 Hint:</strong> Let h = biking hours. Equation: h + 2 = 6. This is simpler! Subtract 2 from both sides to find h.</div>
+                </div>
+            </div>
+
+            <!-- PART C: Travel & Transportation -->
+            <div class="section">
+                <h2 class="section-title">PART C — Travel & Transportation</h2>
+                <p style="color: #5f6368; font-size: 13px; margin-bottom: 20px;">25 points total</p>
+
+                <div class="question">
+                    <div class="context-box">
+                        🚗 <strong>Scenario:</strong> Road trip planning.
+                    </div>
+                    <div class="question-text">
+                        <strong>7.</strong> A rental car costs $40 per day plus a one-time insurance fee of $25. If your total cost was $185, how many days did you rent the car?
+                        <span class="required">*</span>
+                        <span class="points">(10 pts)</span>
+                    </div>
+                    <input type="number" class="short-answer" name="q7" placeholder="Type the number of days" required>
+                    <div class="instruction">Show your work on paper</div>
+                    <div class="hint"><strong>💡 Hint:</strong> Let d = days. Equation: 40d + 25 = 185. Subtract 25 first (to isolate the 40d term), then divide by 40.</div>
+                </div>
+
+                <div class="question">
+                    <div class="context-box">
+                        ✈️ <strong>Scenario:</strong> Airport parking fees.
+                    </div>
+                    <div class="question-text">
+                        <strong>8.</strong> Airport parking costs $3 per hour after a $5 entry fee. If you paid $38 total, how many hours did you park?
+                        <span class="required">*</span>
+                        <span class="points">(5 pts)</span>
+                    </div>
+                    <label class="option">
+                        <input type="radio" name="q8" value="A" required> A. 9 hours
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="B"> B. 11 hours
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="C"> C. 13 hours
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="D"> D. 15 hours
+                    </label>
+                    <div class="hint"><strong>💡 Hint:</strong> Equation: 5 + 3h = 38. Subtract 5 from both sides first, then divide by 3 to find hours.</div>
+                </div>
+
+                <div class="question">
+                    <div class="context-box">
+                        🚌 <strong>Scenario:</strong> Bus fare for field trip.
+                    </div>
+                    <div class="question-text">
+                        <strong>9.</strong> A bus charges $2.50 per student plus a $30 driver fee. If the total cost was $105, how many students went on the trip?
+                        <span class="required">*</span>
+                        <span class="points">(10 pts)</span>
+                    </div>
+                    <input type="number" class="short-answer" name="q9" placeholder="Type the number of students" required>
+                    <div class="instruction">Show your work on paper</div>
+                    <div class="hint"><strong>💡 Hint:</strong> Let s = students. Equation: 2.50s + 30 = 105. Subtract 30 to get 2.50s alone, then divide by 2.50.</div>
+                </div>
+            </div>
+
+            <!-- PART D: School & Activities -->
+            <div class="section">
+                <h2 class="section-title">PART D — School & Activities</h2>
+                <p style="color: #5f6368; font-size: 13px; margin-bottom: 20px;">25 points total</p>
+
+                <div class="question">
+                    <div class="context-box">
+                        📚 <strong>Scenario:</strong> Book fair shopping.
+                    </div>
+                    <div class="question-text">
+                        <strong>10.</strong> You buy a poster for $8 and some books that cost $6 each. If you spent $44 total, how many books did you buy?
+                        <span class="required">*</span>
+                        <span class="points">(5 pts)</span>
+                    </div>
+                    <label class="option">
+                        <input type="radio" name="q10" value="A" required> A. 4 books
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="B"> B. 6 books
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="C"> C. 8 books
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="D"> D. 10 books
+                    </label>
+                    <div class="hint"><strong>💡 Hint:</strong> Let b = books. Equation: 8 + 6b = 44. Subtract 8, then divide by 6.</div>
+                </div>
+
+                <div class="question">
+                    <div class="context-box">
+                        🎨 <strong>Scenario:</strong> Art supplies purchase.
+                    </div>
+                    <div class="question-text">
+                        <strong>11.</strong> You spent $63 on art supplies. You bought a sketchbook for $15 and several paint sets for $12 each. How many paint sets did you buy?
+                        <span class="required">*</span>
+                        <span class="points">(10 pts)</span>
+                    </div>
+                    <input type="number" class="short-answer" name="q11" placeholder="Type the number of paint sets" required>
+                    <div class="instruction">Show your work on paper</div>
+                    <div class="hint"><strong>💡 Hint:</strong> Let p = paint sets. Equation: 15 + 12p = 63. Subtract 15 from both sides, then divide by 12.</div>
+                </div>
+
+                <div class="question">
+                    <div class="context-box">
+                        🎭 <strong>Scenario:</strong> Theater club fundraiser.
+                    </div>
+                    <div class="question-text">
+                        <strong>12.</strong> The drama club started with $200 in their account. They earn $15 for each ticket sold. How many tickets must they sell to have $500 in their account?
+                        <span class="required">*</span>
+                        <span class="points">(10 pts)</span>
+                    </div>
+                    <input type="number" class="short-answer" name="q12" placeholder="Type the number of tickets" required>
+                    <div class="instruction">Show your work on paper</div>
+                    <div class="hint"><strong>💡 Hint:</strong> Let t = tickets. Equation: 200 + 15t = 500. Subtract 200 from both sides to find 15t, then divide by 15.</div>
+                </div>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit" class="submit-btn">Submit Quiz</button>
+                <button type="button" class="clear-btn" onclick="clearForm()">Clear Form</button>
+                <br>
+                <button type="button" class="print-btn" onclick="window.print()">🖨️ Print Quiz</button>
+            </div>
+        </form>
+
+        <div class="results" id="results">
+            <h2>📊 Quiz Results</h2>
+            <div class="results-detail" id="resultsDetail"></div>
+        </div>
+
+        <div class="footer">
+            <p>Two-Step Equations Practice • Real-World Applications • Grades 7-8</p>
+            <p style="margin-top: 8px;">Student Name: _____________ &nbsp; | &nbsp; Date: _____________</p>
+        </div>
+    </div>
+
+    <script>
+        const answerKey = {
+            q1: 'B',  // 4 screen protectors (15 + 3x = 27, x = 4)
+            q2: '6',  // 6 weeks (45 + 12w = 117, w = 6)
+            q3: '6',  // 6 pizzas (5 + 8p = 53, p = 6)
+            q4: '10', // 10 laps (3 + 0.25L = 5.5, L = 10)
+            q5: 'B',  // 6 two-point shots (2x + 9 = 21, x = 6)
+            q6: '4',  // 4 hours (h + 2 = 6, h = 4)
+            q7: '4',  // 4 days (40d + 25 = 185, d = 4)
+            q8: 'B',  // 11 hours (5 + 3h = 38, h = 11)
+            q9: '30', // 30 students (2.50s + 30 = 105, s = 30)
+            q10: 'B', // 6 books (8 + 6b = 44, b = 6)
+            q11: '4', // 4 paint sets (15 + 12p = 63, p = 4)
+            q12: '20' // 20 tickets (200 + 15t = 500, t = 20)
+        };
+
+        const points = {
+            q1: 5, q2: 10, q3: 10,
+            q4: 10, q5: 5, q6: 10,
+            q7: 10, q8: 5, q9: 10,
+            q10: 5, q11: 10, q12: 10
+        };
+
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let score = 0;
+            let totalPoints = 100;
+            let correct = 0;
+            let total = 12;
+            let details = [];
+
+            for (let question in answerKey) {
+                let userAnswer = '';
+                
+                // Check if it's a radio button question or text input
+                if (['q1', 'q5', 'q8', 'q10'].includes(question)) {
+                    let selected = document.querySelector(`input[name="${question}"]:checked`);
+                    userAnswer = selected ? selected.value : '';
+                } else {
+                    let input = document.querySelector(`input[name="${question}"]`);
+                    userAnswer = input ? input.value.trim() : '';
+                }
+
+                if (userAnswer === answerKey[question]) {
+                    score += points[question];
+                    correct++;
+                    details.push(`✓ Question ${question.substring(1)}: Correct (+${points[question]} pts)`);
+                } else {
+                    details.push(`✗ Question ${question.substring(1)}: Incorrect (Answer: ${answerKey[question]})`);
+                }
+            }
+
+            let percentage = ((score / totalPoints) * 100).toFixed(1);
+            let grade = percentage >= 90 ? 'A' : percentage >= 80 ? 'B' : percentage >= 70 ? 'C' : percentage >= 60 ? 'D' : 'F';
+
+            document.getElementById('resultsDetail').innerHTML = `
+                <p style="font-size: 20px; font-weight: 600; margin-bottom: 14px; color: #1b5e20;">
+                    Score: ${score} / ${totalPoints} points (${percentage}%)
+                </p>
+                <p style="margin-bottom: 14px; font-size: 15px;">
+                    Questions Correct: ${correct} / ${total}<br>
+                    Letter Grade: <strong>${grade}</strong>
+                </p>
+                <hr style="margin: 18px 0; border: none; border-top: 2px solid #81c784;">
+                <p style="font-weight: 600; margin-bottom: 10px; font-size: 15px; color: #2e7d32;">📝 Detailed Results:</p>
+                ${details.map(d => `<p style="margin: 6px 0; padding-left: 8px;">${d}</p>`).join('')}
+                <hr style="margin: 18px 0; border: none; border-top: 2px solid #81c784;">
+                <p style="font-size: 13px; color: #2e7d32; margin-top: 14px;">
+                    <strong>💪 Keep practicing!</strong> Two-step equations are all about doing operations in reverse order.
+                </p>
+            `;
+
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function clearForm() {
+            if (confirm('Are you sure you want to clear all answers?')) {
+                document.getElementById('quizForm').reset();
+                document.getElementById('results').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
